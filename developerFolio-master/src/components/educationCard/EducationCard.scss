@@ -1,0 +1,295 @@
+@import "../../_globalColor";
+
+// Card Wrapper
+.education-card-wrapper {
+  width: 50%;
+  padding: 0 2rem 3rem;
+  position: relative;
+  
+  &.left {
+    margin-right: auto;
+    padding-right: 4rem;
+    text-align: right;
+    
+    .education-card {
+      margin-right: 0;
+      margin-left: auto;
+      
+      &-dot {
+        right: -0.5rem;
+      }
+      
+      &-content {
+        background: white;
+        color: #333; // Ensure text color is visible
+        
+        &::before {
+          content: '';
+          position: absolute;
+          top: 1.5rem;
+          right: -1rem;
+          width: 1rem;
+          height: 1px;
+          background: $buttonColor;
+        }
+      }
+    }
+  }
+  
+  &.right {
+    margin-left: auto;
+    padding-left: 4rem;
+    text-align: left;
+    
+    .education-card {
+      margin-left: 0;
+      margin-right: auto;
+      
+      &-dot {
+        left: -0.5rem;
+      }
+      
+      &-content {
+        background: white;
+        color: #333; // Ensure text color is visible
+        
+        &::before {
+          content: '';
+          position: absolute;
+          top: 1.5rem;
+          left: -1rem;
+          width: 1rem;
+          height: 1px;
+          background: $buttonColor;
+        }
+      }
+    }
+  }
+}
+
+// Card Styling
+.education-card {
+  width: 100%;
+  max-width: 500px;
+  position: relative;
+  
+  &-dot {
+    position: absolute;
+    top: 1.5rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background-color: $buttonColor;
+    z-index: 2;
+    box-shadow: 0 0 0 3px white, 0 0 0 6px $buttonColor;
+  }
+  
+  &-content {
+    background: #ffffff !important;
+    border-radius: 0.5rem;
+    padding: 1.5rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    border: 1px solid #eaeaea;
+    position: relative;
+    color: #2d3748 !important; // Dark text for better contrast
+    
+    * {
+      color: inherit !important; // Force text color
+    }
+    
+    &:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+    }
+  }
+}
+
+// Text Styling with forced colors
+.education-school {
+  margin: 0 0 0.5rem 0 !important;
+  color: #1a202c !important; // Very dark gray for best contrast
+  font-size: 1.4rem !important;
+  font-weight: 700 !important;
+  line-height: 1.3 !important;
+}
+
+.education-subheader {
+  color: #4a5568 !important; // Slightly lighter gray for subheader
+  font-size: 1.1rem !important;
+  margin: 0.5rem 0 !important;
+  font-weight: 500 !important;
+}
+
+.education-duration {
+  color: #2b6cb0 !important; // Blue color for duration
+  font-size: 0.95rem !important;
+  font-weight: 600 !important;
+  margin: 0.5rem 0 !important;
+  letter-spacing: 0.5px !important;
+}
+
+.education-grade {
+  color: #2d3748 !important; // Dark gray for better contrast
+  background: #f7fafc !important;
+  font-weight: 600 !important;
+  margin: 1rem 0 0.5rem 0 !important;
+  padding: 0.5rem 0.75rem !important;
+  border-radius: 4px !important;
+  display: inline-block !important;
+  border: 1px solid #e2e8f0 !important;
+}
+
+// Bullet Points
+.education-bullets {
+  padding-left: 0;
+  margin: 1rem 0 0;
+  list-style: none;
+  
+  &-item {
+    color: #4a5568 !important; // Ensure text color is visible
+    margin-bottom: 0.6rem;
+    line-height: 1.6;
+    position: relative;
+    padding-left: 1.5rem;
+    
+    .bullet-point {
+      color: $buttonColor !important;
+      font-weight: bold;
+      position: absolute;
+      left: 0.3rem;
+      font-size: 1.2em;
+      line-height: 1;
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 992px) {
+  .education-card-wrapper {
+    width: 100%;
+    padding: 0 0 3rem 4rem !important;
+    text-align: left !important;
+    
+    .education-card {
+      margin-left: 0 !important;
+      margin-right: auto !important;
+      
+      &-dot {
+        left: -0.5rem !important;
+        right: auto !important;
+      }
+      
+      &-content {
+        &::before {
+          left: -1rem !important;
+          right: auto !important;
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .education-card-wrapper {
+    padding-left: 2.5rem !important;
+    
+    .education-card {
+      &-content {
+        padding: 1.25rem;
+      }
+    }
+  }
+  
+  .education-school {
+    font-size: 1.25rem;
+  }
+  
+  .education-subheader {
+    font-size: 1rem;
+  }
+}
+
+.education-card-right {
+  max-width: 70%;
+}
+
+.education-text-subHeader {
+  color: $textColor;
+  font-weight: 700;
+  font-size: 19px;
+  margin: 0px;
+  padding-top: 0.8rem;
+  line-height: normal;
+}
+
+.education-text-duration {
+  color: $titleColor;
+  font-size: 19px;
+  margin: 0px;
+  padding-top: 0.5rem;
+}
+
+.education-text-desc {
+  margin-top: 0.5rem;
+  margin-bottom: 0.5rem;
+}
+
+.education-text-bullets > ul {
+  margin-top: 0.5rem;
+}
+
+/* Media Query */
+
+@media (max-width: 1380px) {
+  .education-card {
+    flex-direction: column;
+    padding-bottom: 10px;
+  }
+  .education-card-right {
+    max-width: 90%;
+  }
+  .education-card-border {
+    width: 90%;
+  }
+  .education-text-subHeader {
+    padding-top: 0.5rem;
+    font-size: 16px;
+  }
+  .education-text-school {
+    font-size: 20px;
+    height: 23px;
+  }
+  .education-text-duration {
+    font-size: 16px;
+  }
+  .education-roundedimg {
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 0.5rem;
+    margin-right: 0px;
+  }
+}
+
+@media (max-width: 768px) {
+  .education-card {
+    text-align: center;
+  }
+  .education-card-right {
+    max-width: 100%;
+  }
+  .education-card-border {
+    width: 100%;
+  }
+  .education-roundedimg {
+    margin-top: 10px;
+    width: 4rem;
+    height: 4rem;
+    margin-bottom: 1rem;
+    margin-right: 0;
+  }
+  .education-text-bullets > ul {
+    max-width: 80%;
+    margin: auto;
+  }
+}

@@ -1,0 +1,362 @@
+// Import global colors
+@import "../../_globalColor.scss";
+
+// Education Section
+.education-section {
+  padding: 6rem 0;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+  color: #ffffff; // Base text color for the section
+  
+  // Timeline line
+  &::before {
+    content: '';
+    position: absolute;
+    top: 8rem;
+    bottom: 8rem;
+    left: 50%;
+    width: 3px;
+    background: linear-gradient(to bottom, #6e45e2, #88d3ce, #6e45e2);
+    transform: translateX(-50%);
+    z-index: 1;
+    border-radius: 3px;
+    box-shadow: 0 0 15px rgba(110, 69, 226, 0.5);
+  }
+  
+  // Section title
+  .section-title {
+    text-align: center;
+    font-size: 2.8rem;
+    margin-bottom: 4rem;
+    color: #ffffff;
+    position: relative;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-family: var(--titleFont), sans-serif;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    background: linear-gradient(90deg, #ffffff, #88d3ce);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    display: inline-block;
+    
+    &::after {
+      content: '';
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: linear-gradient(to right, #6e45e2, #88d3ce);
+      margin: 1rem auto 0;
+      border-radius: 2px;
+    }
+  }
+}
+
+// Section heading
+.education-heading {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 4rem;
+  color: var(--titleColor);
+  font-family: var(--primaryFont);
+  position: relative;
+  z-index: 2;
+  
+  &::after {
+    content: '';
+    display: block;
+    width: 80px;
+    height: 4px;
+    background: var(--buttonColor);
+    margin: 1rem auto 0;
+    border-radius: 2px;
+  }
+}
+
+// Card container
+.education-card-container {
+  position: relative;
+  width: 90%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem 0;
+  z-index: 2;
+  color: #2C3E50; // Ensure text is dark and visible
+  
+  // Responsive adjustments
+  @media (max-width: 768px) {
+    width: 100%;
+    padding: 1rem;
+  }
+  
+  // Alternate card positioning
+  .education-card {
+    width: calc(50% - 2rem);
+    margin-bottom: 4rem;
+    position: relative;
+    
+    // Left side cards (odd)
+    &:nth-child(odd) {
+      margin-right: auto;
+      padding-right: 4rem;
+      text-align: right;
+      
+      .education-card-dot {
+        right: -0.5rem;
+      }
+      
+      .education-card-content {
+        &::before {
+          content: '';
+          position: absolute;
+          top: 1.5rem;
+          right: -1rem;
+          width: 1rem;
+          height: 1px;
+          background: #3498db;
+        }
+      }
+    }
+    
+    // Right side cards (even)
+    &:nth-child(even) {
+      margin-left: auto;
+      padding-left: 4rem;
+      text-align: left;
+      
+      .education-card-dot {
+        left: -0.5rem;
+      }
+      
+      .education-card-content {
+        &::before {
+          content: '';
+          position: absolute;
+          top: 1.5rem;
+          left: -1rem;
+          width: 1rem;
+          height: 1px;
+          background: #3498db;
+        }
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media (max-width: 992px) {
+  .education-section {
+    &::before {
+      left: 2rem;
+      transform: none;
+    }
+    
+    .education-card-container {
+      padding: 0 1rem 0 4rem;
+      
+      .education-card {
+        width: 100%;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+        padding-left: 3rem !important;
+        padding-right: 0 !important;
+        text-align: left !important;
+        
+        .education-card-dot {
+          left: -0.5rem !important;
+          right: auto !important;
+        }
+        
+        .education-card-content {
+          &::before {
+            left: -1rem !important;
+            right: auto !important;
+          }
+        }
+      }
+    }
+  }
+}
+
+@media (max-width: 576px) {
+  .education-section {
+    padding: 3rem 0;
+    
+    .education-heading {
+      font-size: 2rem;
+      margin-bottom: 2.5rem;
+    }
+    
+    &::before {
+      left: 1.5rem;
+    }
+    
+    .education-card-container {
+      padding-left: 3rem;
+      
+      .education-card {
+        padding-left: 2rem !important;
+        margin-bottom: 2.5rem;
+      }
+    }
+  }
+}
+
+.education-card {
+  display: flex;
+  justify-content: flex-start;
+  position: relative;
+  margin: 0 0 3rem 0;
+  width: 50%;
+  clear: both;
+  
+  &:nth-child(odd) {
+    float: left;
+    text-align: right;
+    padding-right: 30px;
+    
+    .education-card-content {
+      margin-left: auto;
+    }
+    
+    .education-card-dot {
+      right: -8px;
+    }
+  }
+  
+  &:nth-child(even) {
+    float: right;
+    text-align: left;
+    padding-left: 30px;
+    
+    .education-card-content {
+      margin-right: auto;
+    }
+    
+    .education-card-dot {
+      left: -8px;
+    }
+  }
+  
+  .education-card-dot {
+    position: absolute;
+    top: 20px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background-color: var(--buttonColor);
+    z-index: 1;
+  }
+  
+  .education-card-content  // Card styles
+  .education-card {
+    background: #ffffff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 2rem;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    border: 1px solid #e2e8f0;
+    color: #2C3E50; // Dark text for better readability
+    
+    &:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+    }
+    
+    h3 {
+      margin: 0 0 0.5rem 0;
+      color: var(--titleColor);
+      font-size: 1.4rem;
+    }
+    
+    .education-subheader {
+      color: var(--subTitle);
+      font-weight: 500;
+      margin-bottom: 0.5rem;
+      font-size: 1.1rem;
+    }
+    
+    .education-duration {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 0.5rem;
+    }
+    
+    .education-grade {
+      font-weight: 600;
+      color: var(--buttonColor);
+      margin-bottom: 0.5rem;
+      font-size: 1rem;
+    }
+    
+    .education-bullets {
+      padding-left: 1.2rem;
+      margin: 0.5rem 0 0 0;
+      
+      li {
+        margin-bottom: 0.3rem;
+        color: var(--textColor);
+        line-height: 1.5;
+      }
+    }
+  }
+}
+
+// Responsive Design
+@media screen and (max-width: 768px) {
+  .education-section {
+    &::before {
+      left: 40px;
+    }
+    
+    .education-card {
+      width: 100% !important;
+      padding-left: 70px !important;
+      padding-right: 0 !important;
+      text-align: left !important;
+      margin-bottom: 2rem;
+      
+      &:nth-child(odd) {
+        .education-card-content {
+          margin-left: 0;
+        }
+        
+        .education-card-dot {
+          left: 32px;
+          right: auto;
+        }
+      }
+      
+      .education-card-dot {
+        left: 32px !important;
+      }
+    }
+  }
+}
+
+@media (max-width: 1380px) {
+  .education-card-container {
+    padding-top: 0px;
+  }
+  .education-heading {
+    font-size: 40px;
+  }
+  .education-text-subtitle {
+    font-size: 18px;
+    text-align: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .education-card-container {
+    padding-top: 0px;
+  }
+  .education-heading {
+    font-size: 30px;
+    text-align: center;
+  }
+  .education-text-subtitle {
+    font-size: 16px;
+  }
+}
